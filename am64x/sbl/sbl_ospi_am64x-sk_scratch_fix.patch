@@ -1,0 +1,71 @@
+--- main.c.orig	2026-09-15 11:05:37.066560700 +0300
++++ main.c	2026-09-15 15:45:29.966538400 +0300
+@@ -40,6 +40,13 @@
+ 
+ #define FLASH_RESET_USEC (100U)
+ 
++/* This buffer needs to be defined for OSPI boot in case of HS device for
++ * image decryption and authentication
++ * The size of the buffer should be large enough to accomodate the appimage
++ * (same as the am64x-evm sbl_ospi; the am64x-sk example shipped without it)
++ */
++uint8_t gAppimage[0x800000] __attribute__ ((section (".app"), aligned (4096)));
++
+ void flashFixUpOspiBoot(OSPI_Handle oHandle);
+ 
+ /* call this API to stop the booting process and spin, do that you can connect
+@@ -140,6 +147,7 @@
+         {
+             /* Initialize PRU Cores if applicable */
+             Bootloader_Config *cfg = (Bootloader_Config *)bootHandle;
++            cfg->scratchMemPtr = gAppimage;
+             if(TRUE == cfg->initICSSCores)
+             {
+                 status = Bootloader_socEnableICSSCores(BOOTLOADER_ICSS_CORE_DEFAULT_FREQUENCY);
+--- example.syscfg.orig	2026-09-15 15:45:29.968255400 +0300
++++ example.syscfg	2026-09-15 15:46:02.623355000 +0300
+@@ -33,6 +33,7 @@
+ const section2        = section.addInstance();
+ const section3        = section.addInstance();
+ const section4        = section.addInstance();
++const section5        = section.addInstance();
+ 
+ /**
+  * Write custom configuration values to the imported modules.
+@@ -96,7 +97,7 @@
+ general1.linker.$name   = "TIARMCLANG0";
+ 
+ region1.$name                               = "MEMORY_REGION_CONFIGURATION0";
+-region1.memory_region.create(6);
++region1.memory_region.create(7);
+ region1.memory_region[0].type               = "TCMA_R5F";
+ region1.memory_region[0].$name              = "R5F_VECS";
+ region1.memory_region[0].size               = 0x40;
+@@ -118,6 +119,11 @@
+ region1.memory_region[5].auto               = false;
+ region1.memory_region[5].size               = 0x10000;
+ region1.memory_region[5].manualStartAddress = 0x70070000;
++region1.memory_region[6].size               = 0x800000;
++region1.memory_region[6].type               = "CUSTOM_ALL";
++region1.memory_region[6].auto               = false;
++region1.memory_region[6].manualStartAddress = 0x82000000;
++region1.memory_region[6].$name              = "APPIMAGE";
+ 
+ section1.$name                        = "Vector Table";
+ section1.group                        = false;
+@@ -186,6 +192,15 @@
+ section4.output_section[4].input_section.create(1);
+ section4.output_section[4].input_section[0].$name = ". = . + __UNDEFINED_STACK_SIZE;";
+ 
++section5.$name                        = "DDR";
++section5.type                         = "NOLOAD";
++section5.load_memory                  = "APPIMAGE";
++section5.group                        = false;
++section5.output_section.create(1);
++section5.output_section[0].$name      = ".bss.app";
++section5.output_section[0].alignment  = 0;
++section5.output_section[0].macro_name = "BSSAPP_SECTION";
++
+ /**
+  * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+  * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to

@@ -1,0 +1,124 @@
+======================================================================
+SK-AM64 (AM6442) DUAL CORTEX-A53 SMP SCHEDULER-LATENCY RESULTS
+======================================================================
+  time base:    225000000 Hz (CNTVCT_EL0, rate from TISCI)
+  cores:        2
+  rate check:   225000059 Hz measured against the 1000 Hz RTOS tick over 119 s (+0.00% vs banner)
+  load scale:   2  (utilisation 1.333 over 2 cores = 66.7% per core)
+  affinity:     0 - free migration (scheduler channel)
+
+Preemption gap (OBSERVER)  (n = 6019)
+  all cores  n=6019
+    Median:  2699357.0 tk ( 11997.14 us)
+    Mean:    2773825.9 tk ( 12328.11 us)
+    Stdev:    463622.8 tk
+    p95:     3376067.0 tk ( 15004.74 us)
+    p99:     3376082.0 tk ( 15004.81 us)
+    Min:     2248284.0 tk (  9992.37 us)
+    Max:     3376117.0 tk ( 15004.96 us)
+  core 0  n=2007
+    Median:  2699357.0 tk ( 11997.14 us)
+    Mean:    2696911.5 tk ( 11986.27 us)
+    Stdev:     18506.8 tk
+    p95:     2699385.0 tk ( 11997.27 us)
+    p99:     2699397.0 tk ( 11997.32 us)
+    Min:     2249289.0 tk (  9996.84 us)
+    Max:     2699922.0 tk ( 11999.65 us)
+  core 1  n=4012
+    Median:  2812257.0 tk ( 12498.92 us)
+    Mean:    2812302.2 tk ( 12499.12 us)
+    Stdev:    563815.0 tk
+    p95:     3376071.0 tk ( 15004.76 us)
+    p99:     3376085.0 tk ( 15004.82 us)
+    Min:     2248284.0 tk (  9992.37 us)
+    Max:     3376117.0 tk ( 15004.96 us)
+
+Context switch (selection section)  (n = 324192)
+  all cores  n=324192
+    Median:      332.0 tk (     1.48 us)
+    Mean:        336.1 tk (     1.49 us)
+    Stdev:        16.7 tk
+    p95:         358.0 tk (     1.59 us)
+    p99:         410.0 tk (     1.82 us)
+    Min:         304.0 tk (     1.35 us)
+    Max:         603.0 tk (     2.68 us)
+  core 0  n=146860
+    Median:      330.0 tk (     1.47 us)
+    Mean:        336.1 tk (     1.49 us)
+    Stdev:        16.6 tk
+    p95:         357.0 tk (     1.59 us)
+    p99:         411.0 tk (     1.83 us)
+    Min:         307.0 tk (     1.36 us)
+    Max:         603.0 tk (     2.68 us)
+  core 1  n=177332
+    Median:      333.0 tk (     1.48 us)
+    Mean:        336.2 tk (     1.49 us)
+    Stdev:        16.7 tk
+    p95:         360.0 tk (     1.60 us)
+    p99:         407.0 tk (     1.81 us)
+    Min:         304.0 tk (     1.35 us)
+    Max:         589.0 tk (     2.62 us)
+  filtered: 0 of 324192 raw samples
+
+CRITICAL span  (n = 12040)
+  all cores  n=12040
+    Median:  2250017.0 tk ( 10000.08 us)
+    Mean:    2250017.9 tk ( 10000.08 us)
+    Stdev:        20.0 tk
+    p95:     2250021.0 tk ( 10000.09 us)
+    p99:     2250024.0 tk ( 10000.11 us)
+    Min:     2250013.0 tk ( 10000.06 us)
+    Max:     2251415.0 tk ( 10006.29 us)
+  core 0  n=6020
+    Median:  2250017.0 tk ( 10000.08 us)
+    Mean:    2250017.6 tk ( 10000.08 us)
+    Stdev:        16.6 tk
+    p95:     2250021.0 tk ( 10000.09 us)
+    p99:     2250023.0 tk ( 10000.10 us)
+    Min:     2250013.0 tk ( 10000.06 us)
+    Max:     2251137.0 tk ( 10005.05 us)
+  core 1  n=6020
+    Median:  2250018.0 tk ( 10000.08 us)
+    Mean:    2250018.2 tk ( 10000.08 us)
+    Stdev:        22.8 tk
+    p95:     2250022.0 tk ( 10000.10 us)
+    p99:     2250024.0 tk ( 10000.11 us)
+    Min:     2250013.0 tk ( 10000.06 us)
+    Max:     2251415.0 tk ( 10006.29 us)
+
+MEDIUM span  (n = 8025)
+  all cores  n=8025
+    Median:  1125657.0 tk (  5002.92 us)
+    Mean:    1407064.5 tk (  6253.62 us)
+    Stdev:    487493.3 tk
+    p95:     2251454.0 tk ( 10006.46 us)
+    p99:     2251465.0 tk ( 10006.51 us)
+    Min:     1125016.0 tk (  5000.07 us)
+    Max:     2252684.0 tk ( 10011.93 us)
+  core 0  n=4012
+    Median:  1688520.5 tk (  7504.54 us)
+    Mean:    1688542.4 tk (  7504.63 us)
+    Stdev:    562972.9 tk
+    p95:     2251459.0 tk ( 10006.48 us)
+    p99:     2251468.9 tk ( 10006.53 us)
+    Min:     1125626.0 tk (  5002.78 us)
+    Max:     2252684.0 tk ( 10011.93 us)
+  core 1  n=4013
+    Median:  1125657.0 tk (  5002.92 us)
+    Mean:    1125656.8 tk (  5002.92 us)
+    Stdev:        18.5 tk
+    p95:     1125667.0 tk (  5002.96 us)
+    p99:     1125673.0 tk (  5002.99 us)
+    Min:     1125016.0 tk (  5000.07 us)
+    Max:     1125684.0 tk (  5003.04 us)
+
+Task migrations  (n = 8027)
+  onto core 0: 4014
+  onto core 1: 4013
+  per task id: 0=2, 1=4012, 2=2, 3=4011
+
+Capture integrity
+  core 0 context-buffer drops: 0
+  core 1 context-buffer drops: 0
+  log-queue drops:            0
+  drop reports seen:          120
